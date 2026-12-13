@@ -1,64 +1,129 @@
-# Digital Wallet System (EasyPaisa-like Mobile Wallet Platform)
+<div align="center">
 
-**Course:** Advance Database Management System (6th Semester, Section AI-6A)  
-**Students:** Zeeshan Khan (`24-Arid-0216`) | Qamar ud Din (`24-Arid-0169`)  
-**Tech Stack:** C# Windows Forms (.NET 10) + Microsoft SQL Server (T-SQL)
+<img src="./assets/hero-banner.svg" alt="Digital Wallet System Banner" width="100%" />
 
----
+<br/>
 
-## 1. Project Overview & System Flow
-A complete 2-tier desktop management and operations application for a Digital Wallet System, where all business validations, financial transactions, and reporting run through SQL Server **Stored Procedures**, **Functions**, **Views**, and **Triggers**.
+[![.NET 10](https://img.shields.io/badge/.NET%2010-Windows%20Forms-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](#)
+[![C#](https://img.shields.io/badge/C%23-Desktop%20GUI-239120?style=for-the-badge&logo=csharp&logoColor=white)](#)
+[![SQL Server](https://img.shields.io/badge/Microsoft%20SQL%20Server-T--SQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](#)
+[![ACID](https://img.shields.io/badge/Transactions-ACID%20Protected-27AE60?style=for-the-badge)](#)
 
-1. **Login Screen (`frmLogin`)** — Admin authentication using Mobile Number & PIN (`usp_LoginUser`), with login/failed-login activity logging.
-2. **Dashboard (`frmDashboard`)** — Real-time KPI summary cards (`usp_DashboardSummary`) and navigation across all core modules.
-3. **User Management (`frmUsers`)** — Register new users, view user directory, edit profiles/PINs, delete users, and search (`usp_InsertUser`, `usp_ViewUsers`, `usp_UpdateUser`, `usp_DeleteUser`, `usp_SearchUsers`).
-4. **Wallet Management (`frmWallets`)** — Create wallets, check balances, update wallet status (`Active`/`Suspended`), delete unused wallets, and perform **Cash-In (Add Money)** & **Cash-Out (Withdraw Money)** via active franchise agents (`usp_CashIn`, `usp_CashOut`).
-5. **Transaction Screen (`frmTransactions`)** — Perform atomic **Send Money**, **Receive Money**, and **Transfer to Bank** operations (`usp_WalletTransfer`, `usp_BankTransfer`) and search full transaction history.
-6. **Bill Payment & Top-up Screen (`frmBillPayments`)** — Pay **Utility Bills** (Electricity, Gas, Water, Internet) and **Mobile Load / Top-ups** (`usp_PayBill`) and search payment history.
-7. **Reports Screen (`frmReports`)** — View and filter **Transaction Reports**, **User Activity Logs**, and **Wallet Balances & Tiers** directly from SQL Views (`vw_TransactionReports`, `vw_UserActivityReports`, `vw_WalletBalanceReports`).
+**An EasyPaisa-inspired desktop wallet platform for user onboarding, agent Cash-In/Cash-Out, P2P & bank transfers, utility bill payments, and real-time SQL analytics.**
+
+</div>
 
 ---
 
-## 2. Repository Structure
+## Live System Walkthrough
+
+<div align="center">
+  <img src="./assets/demo-walkthrough.gif" alt="Digital Wallet System Walkthrough" width="96%" />
+</div>
+
+---
+
+## System Architecture
+
+<div align="center">
+  <img src="./assets/architecture-flow.svg" alt="2-Tier System Architecture" width="100%" />
+</div>
+
+---
+
+## Interface Gallery
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/01-login.png" alt="Admin Login" width="100%" />
+      <br/>
+      <b>01 · Admin Authentication</b><br/>
+      <sub>PIN verification &amp; automated login/failed-attempt audit trail</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/02-dashboard.png" alt="KPI Dashboard" width="100%" />
+      <br/>
+      <b>02 · Real-Time KPI Dashboard</b><br/>
+      <sub>Live wallet liquidity, transaction counters &amp; 1-click module hub</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/03-wallets.png" alt="Wallet Management" width="100%" />
+      <br/>
+      <b>03 · Wallet &amp; Agent Cash-In / Cash-Out</b><br/>
+      <sub>Create wallets, toggle status &amp; deposit/withdraw via franchise agents</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/04-transactions.png" alt="Transactions" width="100%" />
+      <br/>
+      <b>04 · P2P &amp; Bank Transfers</b><br/>
+      <sub>Atomic wallet-to-wallet Send/Receive &amp; IBFT bank transfers</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/05-bill-payments.png" alt="Bill Payments" width="100%" />
+      <br/>
+      <b>05 · Utility Bills &amp; Mobile Top-ups</b><br/>
+      <sub>Electricity, gas, water, internet bills &amp; telecom mobile loads</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/06-reports.png" alt="System Reports" width="100%" />
+      <br/>
+      <b>06 · Live SQL View Reports</b><br/>
+      <sub>Instant ledger analytics, user activity logs &amp; wallet tier breakdown</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Database Engine (`DigitalWalletDB`)
+
+| Layer | Count | Highlights |
+| :--- | :---: | :--- |
+| **Relational Tables** | `8` | `Users`, `Wallet`, `Bank_Account`, `Agent`, `Biller`, `Transactions`, `Bill_Payment`, `User_Activity_Log` *(20+ rows each)* |
+| **Stored Procedures** | `27` | Parameterized CRUD, instant search &amp; `TRY...CATCH` atomic financial transfers |
+| **User-Defined Functions** | `10` | `4` Scalar-Valued · `3` Inline Table-Valued · `3` Multi-Statement Table-Valued |
+| **SQL Views** | `3` | `vw_TransactionReports` · `vw_UserActivityReports` · `vw_WalletBalanceReports` |
+| **SQL Triggers** | `2` | `trg_AuditUserChanges` *(auto audit log)* · `trg_ProtectAdminAccount` *(admin guard)* |
+
+<details>
+<summary><b>📂 Click to view Repository File Tree</b></summary>
 
 ```text
-24-Arid-0216_DigitalWalletSystem_GUI/
+├── assets/                                               # Animated SVG banners, walkthrough GIF & screenshots
 ├── Database/
-│   ├── 24-Arid-0216_DigitalWalletSystem_Complete.sql     # All-in-one Master SQL script (DB + Tables + Data + Views + Triggers + Functions + Procedures)
-│   ├── 24-Arid-0216, Digital Wallet System.sql           # Task 1: Database, 8 Tables, Constraints, 20+ Records, Views & Triggers
-│   ├── 24-Arid-0216_DigitalWalletSystem_Procedures.sql   # Task 2: 27 Stored Procedures + Validation & Test Queries
-│   └── 24-Arid-0216_DigitalWalletSystem_Functions.sql    # Task 2: 10 Functions (4 Scalar, 3 Inline TVF, 3 Multi-Statement TVF) + Test Queries
-├── DigitalWalletSystem/
-│   ├── Program.cs
-│   ├── DbHelper.cs                                       # Centralized SQL Server connection & Stored Procedure helper
-│   ├── frmLogin.cs / frmLogin.Designer.cs
-│   ├── frmDashboard.cs / frmDashboard.Designer.cs
-│   ├── frmUsers.cs / frmUsers.Designer.cs
-│   ├── frmWallets.cs / frmWallets.Designer.cs
-│   ├── frmTransactions.cs / frmTransactions.Designer.cs
-│   ├── frmBillPayments.cs / frmBillPayments.Designer.cs
-│   └── frmReports.cs / frmReports.Designer.cs
-├── DigitalWalletSystem.sln
-├── README_SETUP.txt
-└── README.md
+│   ├── 24-Arid-0216_DigitalWalletSystem_Complete.sql     # ★ All-in-One Master Script (Run this in SSMS)
+│   ├── 24-Arid-0216, Digital Wallet System.sql           # Schema, Constraints, 20+ Seed Data, Views & Triggers
+│   ├── 24-Arid-0216_DigitalWalletSystem_Procedures.sql   # 27 Stored Procedures + Validation Tests
+│   └── 24-Arid-0216_DigitalWalletSystem_Functions.sql    # 10 Functions (Scalar, Inline TVF, Multi-Statement TVF)
+├── DigitalWalletSystem/                                  # C# WinForms Application (.NET 10)
+│   ├── DbHelper.cs                                       # Centralized SQL Server & Stored Procedure Gateway
+│   ├── frmLogin.cs        │ frmDashboard.cs              # Auth & Live Summary Hub
+│   ├── frmUsers.cs        │ frmWallets.cs                # User CRUD & Wallet Cash-In / Cash-Out
+│   ├── frmTransactions.cs │ frmBillPayments.cs           # Money Transfers, Bills & Mobile Top-ups
+│   └── frmReports.cs                                     # SQL View Analytics & Filtering
+└── DigitalWalletSystem.sln
 ```
 
----
-
-## 3. Database Objects Summary (`DigitalWalletDB`)
-- **8 Relational Tables (20+ records each):** `Users`, `Wallet`, `Bank_Account`, `Agent`, `Biller`, `Transactions`, `Bill_Payment`, `User_Activity_Log`
-- **Constraints:** `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `CHECK`, `NOT NULL`
-- **3 SQL Views:** `vw_TransactionReports`, `vw_UserActivityReports`, `vw_WalletBalanceReports`
-- **2 SQL Triggers:** `trg_AuditUserChanges` (automatic registration/profile/PIN audit log), `trg_ProtectAdminAccount` (prevents deleting the primary/last active Admin)
-- **10 SQL Functions:** 4 Scalar-Valued, 3 Inline Table-Valued, 3 Multi-Statement Table-Valued
-- **27 Stored Procedures:** Full CRUD, Search, Atomic `TRY...CATCH` Financial Operations, and Reporting
+</details>
 
 ---
 
-## 4. How to Run
-1. Open **SQL Server Management Studio (SSMS)** and connect to your SQL Server instance (`localhost`).
-2. Open and execute **`Database/24-Arid-0216_DigitalWalletSystem_Complete.sql`** (**F5**) to create `DigitalWalletDB` and all tables, seed records, views, triggers, functions, and stored procedures in one step.
-3. Open **`DigitalWalletSystem.sln`** in **Visual Studio** (if using SQL Express, update `Server=localhost` in `DigitalWalletSystem/DbHelper.cs` to `Server=.\SQLEXPRESS`).
-4. Press **F5** to launch the application.
-   - **Default Admin Mobile:** `03111000111`
-   - **Default Admin PIN:** `8919`
+## Quick Start (3 Steps)
+
+1. **Database:** Open [`Database/24-Arid-0216_DigitalWalletSystem_Complete.sql`](./Database/24-Arid-0216_DigitalWalletSystem_Complete.sql) in **SSMS** and press **`F5`**.
+2. **Server Config *(if using SQL Express)*:** Update `Server=localhost` to `Server=.\SQLEXPRESS` in [`DigitalWalletSystem/DbHelper.cs`](./DigitalWalletSystem/DbHelper.cs).
+3. **Run App:** Open [`DigitalWalletSystem.sln`](./DigitalWalletSystem.sln) in **Visual Studio** and press **`F5`**.
+
+> **Default Admin Credentials:** Mobile `03111000111` &nbsp;|&nbsp; PIN `8919`
+
+---
+
+<div align="center">
+  <sub>Built for <b>Advance Database Management System (AI-6A, 6th Semester)</b></sub><br/>
+  <b>Zeeshan Khan (24-Arid-0216)</b> &nbsp;•&nbsp; <b>Qamar ud Din (24-Arid-0169)</b>
+</div>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" height="100%">
+  <defs>
+    <style>
+      .pipe {
+        stroke-dasharray: 7 7;
+        animation: flow 1.3s linear infinite;
+      }
+      @keyframes flow {
+        to { stroke-dashoffset: -28; }
+      }
+      .pulse {
+        animation: blink 2.2s ease-in-out infinite;
+      }
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .txt {
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="220" rx="16" fill="#0D1724" stroke="#1E3A5F" stroke-width="1.5"/>
+
+  <!-- Animated Connecting Pipes -->
+  <line class="pipe" x1="255" y1="115" x2="325" y2="115" stroke="#3498DB" stroke-width="3"/>
+  <polygon points="325,109 337,115 325,121" fill="#3498DB"/>
+
+  <line class="pipe" x1="565" y1="115" x2="635" y2="115" stroke="#2ECC71" stroke-width="3"/>
+  <polygon points="635,109 647,115 635,121" fill="#2ECC71"/>
+
+  <line class="pipe" x1="875" y1="115" x2="945" y2="115" stroke="#FFC000" stroke-width="3"/>
+  <polygon points="945,109 957,115 945,121" fill="#FFC000"/>
+
+  <!-- Header Title -->
+  <text x="600" y="34" text-anchor="middle" class="txt" font-size="13" font-weight="700" fill="#7FB3E6" letter-spacing="1.4">LIVE 2-TIER SYSTEM ARCHITECTURE &amp; DATA FLOW</text>
+
+  <!-- Node 1: WinForms UI -->
+  <g transform="translate(30, 56)">
+    <rect width="225" height="122" rx="12" fill="#132942" stroke="#3498DB" stroke-width="1.5"/>
+    <circle class="pulse" cx="22" cy="24" r="5" fill="#3498DB"/>
+    <text x="36" y="28" class="txt" font-size="12" font-weight="700" fill="#74B9FF">PRESENTATION LAYER</text>
+    <text x="20" y="58" class="txt" font-size="17" font-weight="800" fill="#FFFFFF">6 WinForms Screens</text>
+    <text x="20" y="82" class="txt" font-size="12" fill="#B8D0E8">Login • Dashboard • Users</text>
+    <text x="20" y="102" class="txt" font-size="12" fill="#B8D0E8">Wallets • Transfers • Bills</text>
+  </g>
+
+  <!-- Node 2: ADO.NET + Stored Procedures -->
+  <g transform="translate(340, 56)">
+    <rect width="225" height="122" rx="12" fill="#112D25" stroke="#2ECC71" stroke-width="1.5"/>
+    <circle class="pulse" cx="22" cy="24" r="5" fill="#2ECC71"/>
+    <text x="36" y="28" class="txt" font-size="12" font-weight="700" fill="#2ECC71">BUSINESS &amp; ACID LAYER</text>
+    <text x="20" y="58" class="txt" font-size="17" font-weight="800" fill="#FFFFFF">27 Stored Procedures</text>
+    <text x="20" y="82" class="txt" font-size="12" fill="#B9E6CC">DbHelper Parameterized Calls</text>
+    <text x="20" y="102" class="txt" font-size="12" fill="#B9E6CC">TRY...CATCH &amp; Rollback Safety</text>
+  </g>
+
+  <!-- Node 3: Core Tables & Triggers -->
+  <g transform="translate(650, 56)">
+    <rect width="225" height="122" rx="12" fill="#2B2312" stroke="#FFC000" stroke-width="1.5"/>
+    <circle class="pulse" cx="22" cy="24" r="5" fill="#FFC000"/>
+    <text x="36" y="28" class="txt" font-size="12" font-weight="700" fill="#FFC000">STORAGE &amp; TRIGGERS</text>
+    <text x="20" y="58" class="txt" font-size="17" font-weight="800" fill="#FFFFFF">8 Relational Tables</text>
+    <text x="20" y="82" class="txt" font-size="12" fill="#F2DFB6">PK / FK / CHECK Constraints</text>
+    <text x="20" y="102" class="txt" font-size="12" fill="#F2DFB6">2 Auto-Audit &amp; Guard Triggers</text>
+  </g>
+
+  <!-- Node 4: Analytics Views & Functions -->
+  <g transform="translate(960, 56)">
+    <rect width="210" height="122" rx="12" fill="#251733" stroke="#C56CF0" stroke-width="1.5"/>
+    <circle class="pulse" cx="22" cy="24" r="5" fill="#C56CF0"/>
+    <text x="36" y="28" class="txt" font-size="12" font-weight="700" fill="#D6A2E8">ANALYTICS ENGINE</text>
+    <text x="20" y="58" class="txt" font-size="17" font-weight="800" fill="#FFFFFF">3 Views + 10 UDFs</text>
+    <text x="20" y="82" class="txt" font-size="12" fill="#E3C8F2">Scalar &amp; Table-Valued UDFs</text>
+    <text x="20" y="102" class="txt" font-size="12" fill="#E3C8F2">Live Reports &amp; Wallet Tiers</text>
+  </g>
+</svg>
