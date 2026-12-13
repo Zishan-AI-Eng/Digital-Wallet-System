@@ -4,10 +4,10 @@
 
 <br/>
 
-[![.NET 10](https://img.shields.io/badge/.NET%2010-Windows%20Forms-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](#)
-[![C#](https://img.shields.io/badge/C%23-Desktop%20GUI-239120?style=for-the-badge&logo=csharp&logoColor=white)](#)
-[![SQL Server](https://img.shields.io/badge/Microsoft%20SQL%20Server-T--SQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](#)
-[![ACID](https://img.shields.io/badge/Transactions-ACID%20Protected-27AE60?style=for-the-badge)](#)
+![.NET 10](https://img.shields.io/badge/.NET%2010-WinForms-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-Desktop%20GUI-239120?style=flat-square&logo=csharp&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL%20Engine-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
+![ACID](https://img.shields.io/badge/Transactions-ACID%20Protected-27AE60?style=flat-square)
 
 **An EasyPaisa-inspired desktop wallet platform for user onboarding, agent Cash-In/Cash-Out, P2P & bank transfers, utility bill payments, and real-time SQL analytics.**
 
@@ -125,5 +125,5 @@
 
 <div align="center">
   <sub>Built for <b>Advance Database Management System (AI-6A, 6th Semester)</b></sub><br/>
-  <b>Zeeshan Khan (24-Arid-0216)</b>
+  <b>Zeeshan Khan (24-Arid-0216)</b> &nbsp;•&nbsp; <b>Qamar ud Din (24-Arid-0169)</b>
 </div>

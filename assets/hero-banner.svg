@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="100%" height="100%">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0A131F"/>
-      <stop offset="52%" stop-color="#132D4A"/>
-      <stop offset="100%" stop-color="#1B4973"/>
+      <stop offset="55%" stop-color="#122B46"/>
+      <stop offset="100%" stop-color="#1A456E"/>
     </linearGradient>
     <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E4D7B"/>
-      <stop offset="100%" stop-color="#0F263E"/>
+      <stop offset="0%" stop-color="#1F5080"/>
+      <stop offset="100%" stop-color="#0E243B"/>
     </linearGradient>
     <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#27AE60"/>
-      <stop offset="50%" stop-color="#2ECC71"/>
+      <stop offset="55%" stop-color="#2ECC71"/>
       <stop offset="100%" stop-color="#FFC000"/>
     </linearGradient>
     <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
@@ -22,29 +22,29 @@
         animation: pulseGlow 2s ease-in-out infinite;
       }
       .float-card {
-        animation: floatY 4.5s ease-in-out infinite;
+        animation: floatY 4s ease-in-out infinite;
       }
       .flow-line {
-        stroke-dasharray: 8 8;
-        animation: dashMove 1.6s linear infinite;
+        stroke-dasharray: 7 7;
+        animation: dashMove 1.5s linear infinite;
       }
       .orb {
         animation: orbPulse 5s ease-in-out infinite;
       }
       @keyframes pulseGlow {
-        0%, 100% { opacity: 1; r: 5; }
-        50% { opacity: 0.4; r: 7; }
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
       }
       @keyframes floatY {
         0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-7px); }
+        50% { transform: translateY(-6px); }
       }
       @keyframes dashMove {
-        to { stroke-dashoffset: -32; }
+        to { stroke-dashoffset: -28; }
       }
       @keyframes orbPulse {
-        0%, 100% { opacity: 0.14; }
-        50% { opacity: 0.26; }
+        0%, 100% { opacity: 0.10; }
+        50% { opacity: 0.20; }
       }
       .font-sans {
         font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
@@ -53,70 +53,70 @@
   </defs>
 
   <!-- Background -->
-  <rect width="1200" height="300" rx="18" fill="url(#bgGrad)"/>
-  <rect width="1200" height="300" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="290" rx="18" fill="url(#bgGrad)"/>
+  <rect width="1200" height="290" rx="18" fill="url(#grid)"/>
 
-  <!-- Ambient Glowing Orbs -->
-  <circle class="orb" cx="980" cy="70" r="140" fill="#27AE60"/>
-  <circle class="orb" cx="840" cy="240" r="120" fill="#3498DB"/>
+  <!-- Soft Background Glow Orbs (behind right card only) -->
+  <circle class="orb" cx="1010" cy="80" r="125" fill="#27AE60"/>
+  <circle class="orb" cx="880" cy="225" r="105" fill="#3498DB"/>
 
-  <!-- Top Accent Bar -->
+  <!-- Top Accent Strip -->
   <rect x="0" y="0" width="1200" height="5" rx="3" fill="url(#accentGrad)"/>
 
-  <!-- Left Content -->
+  <!-- ==================== LEFT CONTENT (x: 54..730) ==================== -->
   <!-- Eyebrow Pill -->
-  <rect x="56" y="42" width="336" height="30" rx="15" fill="#163758" stroke="#2E6DA4" stroke-width="1"/>
-  <circle class="pulse-dot" cx="75" cy="57" r="5" fill="#2ECC71"/>
-  <text x="90" y="62" class="font-sans" font-size="12" font-weight="700" fill="#A9D6FF" letter-spacing="1">FINTECH DESKTOP PLATFORM  •  .NET 10 + T-SQL</text>
+  <rect x="54" y="42" width="348" height="30" rx="15" fill="#153556" stroke="#2D6BA3" stroke-width="1"/>
+  <circle class="pulse-dot" cx="74" cy="57" r="5" fill="#2ECC71"/>
+  <text x="89" y="61" class="font-sans" font-size="11.5" font-weight="700" fill="#B3DCFF" letter-spacing="0.9">FINTECH DESKTOP PLATFORM  •  .NET 10 + T-SQL</text>
 
   <!-- Main Title -->
-  <text x="56" y="128" class="font-sans" font-size="48" font-weight="800" fill="#FFFFFF">Digital Wallet System</text>
+  <text x="54" y="126" class="font-sans" font-size="46" font-weight="800" fill="#FFFFFF">Digital Wallet System</text>
 
-  <!-- Subtitle -->
-  <text x="56" y="164" class="font-sans" font-size="17" font-weight="400" fill="#BFD7ED">
-    EasyPaisa-inspired wallet ledger for Cash-In/Out, P2P &amp; Bank Transfers, Bills &amp; Live SQL Analytics
+  <!-- Concise Single-Line Subtitle (stays cleanly left of x=720 on all OS fonts) -->
+  <text x="54" y="162" class="font-sans" font-size="15.5" font-weight="400" fill="#BFD7ED">
+    EasyPaisa-inspired platform for Cash-In/Out, P2P &amp; Bank Transfers, Bills &amp; SQL Reports
   </text>
 
-  <!-- Stat Pills Row -->
-  <g transform="translate(56, 204)">
-    <rect x="0" y="0" width="118" height="36" rx="8" fill="#0F2236" stroke="#27AE60" stroke-width="1.2"/>
-    <text x="59" y="23" text-anchor="middle" class="font-sans" font-size="13" font-weight="700" fill="#2ECC71">8 SQL Tables</text>
+  <!-- Stat Pills Row (explicit absolute coordinates) -->
+  <rect x="54" y="198" width="122" height="36" rx="8" fill="#0E2135" stroke="#27AE60" stroke-width="1.2"/>
+  <text x="115" y="221" text-anchor="middle" class="font-sans" font-size="13" font-weight="700" fill="#2ECC71">8 SQL Tables</text>
 
-    <rect x="130" y="0" width="150" height="36" rx="8" fill="#0F2236" stroke="#3498DB" stroke-width="1.2"/>
-    <text x="205" y="23" text-anchor="middle" class="font-sans" font-size="13" font-weight="700" fill="#74B9FF">27 Procedures</text>
+  <rect x="188" y="198" width="146" height="36" rx="8" fill="#0E2135" stroke="#3498DB" stroke-width="1.2"/>
+  <text x="261" y="221" text-anchor="middle" class="font-sans" font-size="13" font-weight="700" fill="#74B9FF">27 Procedures</text>
 
-    <rect x="292" y="0" width="134" height="36" rx="8" fill="#0F2236" stroke="#F39C12" stroke-width="1.2"/>
-    <text x="359" y="23" text-anchor="middle" class="font-sans" font-size="13" font-weight="700" fill="#FFC000">10 Functions</text>
+  <rect x="346" y="198" width="134" height="36" rx="8" fill="#0E2135" stroke="#F39C12" stroke-width="1.2"/>
+  <text x="413" y="221" text-anchor="middle" class="font-sans" font-size="13" font-weight="700" fill="#FFC000">10 Functions</text>
 
-    <rect x="438" y="0" width="184" height="36" rx="8" fill="#0F2236" stroke="#9B59B6" stroke-width="1.2"/>
-    <text x="530" y="23" text-anchor="middle" class="font-sans" font-size="13" font-weight="700" fill="#D6A2E8">3 Views  •  2 Triggers</text>
-  </g>
+  <rect x="492" y="198" width="184" height="36" rx="8" fill="#0E2135" stroke="#9B59B6" stroke-width="1.2"/>
+  <text x="584" y="221" text-anchor="middle" class="font-sans" font-size="13" font-weight="700" fill="#D6A2E8">3 Views • 2 Triggers</text>
 
-  <!-- Right Floating Digital Wallet Card Illustration -->
-  <g class="float-card" transform="translate(815, 48)">
-    <!-- Animated transfer lines behind card -->
-    <line class="flow-line" x1="-55" y1="102" x2="10" y2="102" stroke="#2ECC71" stroke-width="2.5"/>
-    <line class="flow-line" x1="-35" y1="132" x2="10" y2="132" stroke="#FFC000" stroke-width="2"/>
+  <!-- ==================== RIGHT FLOATING WALLET CARD (x: 822..1148) ==================== -->
+  <!-- Base origin is (0,0) with absolute x=822 coordinates so CSS translateY never shifts X! -->
+  <g class="float-card">
+    <!-- Animated transfer lines entering card -->
+    <line class="flow-line" x1="780" y1="145" x2="822" y2="145" stroke="#2ECC71" stroke-width="2.5"/>
+    <line class="flow-line" x1="792" y1="172" x2="822" y2="172" stroke="#FFC000" stroke-width="2"/>
 
     <!-- Card Body -->
-    <rect x="0" y="0" width="328" height="200" rx="18" fill="url(#cardGrad)" stroke="#4A89C7" stroke-width="1.5"/>
-    <!-- Subtle Shine -->
-    <rect x="20" y="20" width="52" height="36" rx="7" fill="#FFC000" fill-opacity="0.88"/>
-    <line x1="20" y1="38" x2="72" y2="38" stroke="#0F263E" stroke-width="1.5" stroke-opacity="0.5"/>
-    <line x1="46" y1="20" x2="46" y2="56" stroke="#0F263E" stroke-width="1.5" stroke-opacity="0.5"/>
+    <rect x="822" y="46" width="326" height="198" rx="18" fill="url(#cardGrad)" stroke="#4C8CC9" stroke-width="1.5"/>
 
-    <!-- Live Badge on Card -->
-    <rect x="206" y="20" width="102" height="26" rx="13" fill="#112E24" stroke="#27AE60" stroke-width="1"/>
-    <circle class="pulse-dot" cx="222" cy="33" r="4" fill="#2ECC71"/>
-    <text x="234" y="37" class="font-sans" font-size="11" font-weight="700" fill="#2ECC71">ACID LIVE</text>
+    <!-- EMV Smart Chip -->
+    <rect x="844" y="68" width="50" height="34" rx="6" fill="#FFC000" fill-opacity="0.9"/>
+    <line x1="844" y1="85" x2="894" y2="85" stroke="#0E243B" stroke-width="1.4" stroke-opacity="0.5"/>
+    <line x1="869" y1="68" x2="869" y2="102" stroke="#0E243B" stroke-width="1.4" stroke-opacity="0.5"/>
+
+    <!-- ACID LIVE Pill -->
+    <rect x="1024" y="68" width="102" height="26" rx="13" fill="#102D23" stroke="#27AE60" stroke-width="1"/>
+    <circle class="pulse-dot" cx="1040" cy="81" r="4" fill="#2ECC71"/>
+    <text x="1052" y="85" class="font-sans" font-size="11" font-weight="700" fill="#2ECC71">ACID LIVE</text>
 
     <!-- Card Balance -->
-    <text x="22" y="92" class="font-sans" font-size="12" font-weight="600" fill="#90B8DF" letter-spacing="0.8">TOTAL SYSTEM LIQUIDITY</text>
-    <text x="22" y="128" class="font-sans" font-size="30" font-weight="800" fill="#FFFFFF">Rs 337,451.00</text>
+    <text x="844" y="138" class="font-sans" font-size="11.5" font-weight="700" fill="#8FB8E0" letter-spacing="0.8">TOTAL SYSTEM LIQUIDITY</text>
+    <text x="844" y="174" class="font-sans" font-size="30" font-weight="800" fill="#FFFFFF">Rs 337,451.00</text>
 
     <!-- Card Footer -->
-    <line x1="22" y1="150" x2="306" y2="150" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
-    <text x="22" y="176" class="font-sans" font-size="12" font-weight="600" fill="#BFD7ED">C# WinForms GUI</text>
-    <text x="306" y="176" text-anchor="end" class="font-sans" font-size="12" font-weight="700" fill="#FFC000">SQL Server Engine</text>
+    <line x1="844" y1="196" x2="1126" y2="196" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+    <text x="844" y="221" class="font-sans" font-size="12" font-weight="600" fill="#BFD7ED">C# WinForms GUI</text>
+    <text x="1126" y="221" text-anchor="end" class="font-sans" font-size="12" font-weight="700" fill="#FFC000">SQL Server Engine</text>
   </g>
 </svg>
