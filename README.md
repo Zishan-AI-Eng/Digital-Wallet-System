@@ -125,5 +125,5 @@
 
 <div align="center">
   <sub>Built for <b>Advance Database Management System (AI-6A, 6th Semester)</b></sub><br/>
-  <b>Zeeshan Khan (24-Arid-0216)</b> &nbsp;•&nbsp; <b>Qamar ud Din (24-Arid-0169)</b>
+  <b>Zeeshan Khan (24-Arid-0216)</b>
 </div>
